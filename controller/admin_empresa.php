@@ -302,7 +302,7 @@ class admin_empresa extends fs_controller
             return 'logo';
         }
 
-        if (self::posted($get, 'delete_logo')) {
+        if (self::posted($post, 'delete_logo')) {
             return 'delete_logo';
         }
 

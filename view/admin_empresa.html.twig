@@ -207,6 +207,10 @@
    </div>
 </div>
 
+{# Formulario propio: borrar el logo no debe subir el archivo que haya elegido. #}
+<form id="f_delete_logo" action="{{ fsc.url() }}#impresion" method="post">
+   {{ csrf_field() }}
+</form>
 <form enctype="multipart/form-data" action="{{ fsc.url() }}#impresion" method="post">
    {{ csrf_field() }}
    <input type="hidden" name="logo" value="TRUE" />
@@ -232,9 +236,9 @@
             </div>
             <div class="modal-footer">
                {% if fsc.logo %}
-               <a class="btn btn-sm btn-danger pull-left" href="{{ fsc.url() }}&delete_logo=TRUE#impresion">
+               <button class="btn btn-sm btn-danger pull-left" type="submit" form="f_delete_logo" name="delete_logo" value="TRUE">
                   <span class="glyphicon glyphicon-trash"></span>&nbsp; Eliminar
-               </a>
+               </button>
                {% endif %}
                <button class="btn btn-sm btn-primary" type="submit" onclick="this.disabled = true; this.form.submit();">
                   <span class="glyphicon glyphicon-floppy-disk"></span>&nbsp; Guardar

@@ -152,7 +152,8 @@ final class AdminEmpresaDispatchActionTest extends TestCase
     {
         $this->assertSame('empresa', \admin_empresa::resolveAction(['nombre' => 'Empresa Base'], []));
         $this->assertSame('logo', \admin_empresa::resolveAction(['logo' => 'TRUE'], []));
-        $this->assertSame('delete_logo', \admin_empresa::resolveAction([], ['delete_logo' => 'TRUE']));
+        $this->assertSame('delete_logo', \admin_empresa::resolveAction(['delete_logo' => 'TRUE'], []));
+        $this->assertSame('none', \admin_empresa::resolveAction([], ['delete_logo' => 'TRUE']), 'GET must not delete the logo');
         $this->assertSame('cuenta_save', \admin_empresa::resolveAction(['iban' => 'ES123'], []));
 
         // Legacy asymmetry preserved on purpose: the dispatch reads
